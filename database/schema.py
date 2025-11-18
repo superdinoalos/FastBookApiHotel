@@ -177,7 +177,6 @@ class HotelImageUpdateSchema(BaseModel):
 class RoomOutSchema(BaseModel):
    id: int
    room_number: str
-
    room_description: str
    price: float
    max_guests: int
@@ -185,6 +184,26 @@ class RoomOutSchema(BaseModel):
    class Config:
        from_attributes = True
 
+class RoomDetailSchema(BaseModel):
+    room_id: int = Field(..., gt=0)
+    room_number: str = Field(..., min_length=1, max_length=20)
+    room_description: Optional[str] = Field(None, max_length=1000)
+    price: float = Field(..., gt=0)
+    max_guests: int = Field(..., gt=0, le=10)
+    is_available: bool = Field(...)
+
+    class Config:
+        from_attributes = True
+
+
+class RoomCreateSchema(BaseModel):
+    room_number: str = Field(..., min_length=1, max_length=20)
+    room_description: Optional[str] = Field(None, max_length=1000)
+    price: float = Field(..., gt=0)
+    max_guests: int = Field(..., gt=0, le=10)
+
+    class Config:
+        from_attributes = True
 
 class RoomBaseSchema(BaseModel):
     room_number: str = Field(min_length=1, max_length=20)

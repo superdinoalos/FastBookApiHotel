@@ -6,6 +6,7 @@ from sqlalchemy.orm import session
 from typing import List
 
 
+
 async def get_db():
     db = SessionLocal()
     try:
